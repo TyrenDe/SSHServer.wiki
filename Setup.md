@@ -27,3 +27,5 @@ dotnet test test\SSHServerTests</pre>
 	"dotnet-test-xunit": "2.2.0-preview2-build1029"</pre>
 
 After completing these steps, we should have everything setup as in the "[Setup](https://github.com/TyrenDe/SSHServer/releases/tag/Setup)" tag in Git.
+
+In the next step, we'll setup the server to listen for connections. Proceed to [Listening for Connections](Listening for Connections)!

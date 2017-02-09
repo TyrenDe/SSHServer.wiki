@@ -51,7 +51,6 @@ Great, now we have our configuration and logging setup and we need to add 3 Meth
             // Ensure we are stopped before we start listening
             Stop();
 
-
             m_Logger.LogInformation("Starting up...");
 
             // Create a listener on the required port

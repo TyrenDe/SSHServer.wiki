@@ -11,3 +11,5 @@ While I am using C#, I think that the basic structure will be done in a way that
 - C#
 - RFCs
  - [4250](https://tools.ietf.org/html/rfc4250), [4251](https://tools.ietf.org/html/rfc4251), [4252](https://tools.ietf.org/html/rfc4252), [4253](https://tools.ietf.org/html/rfc4253), [4254](https://tools.ietf.org/html/rfc4254)
+
+Let's get started -> [Setup](Setup)

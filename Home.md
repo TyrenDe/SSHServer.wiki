@@ -6,12 +6,8 @@ This is the purpose of the repository.  I plan to use commits and tags to checkp
 While I am using C#, I think that the basic structure will be done in a way that you can produce something similar in the language of your choice.
 
 ## Resources Used ##
-- Visual Studio 2015
-- .NET Core
+- [Visual Studio 2015](https://www.visualstudio.com/downloads/)
+- [.NET Core](https://www.microsoft.com/net/core#windowsvs2015)
 - C#
 - RFCs
- - [4250](https://tools.ietf.org/html/rfc4250)
- - [4251](https://tools.ietf.org/html/rfc4251)
- - [4252](https://tools.ietf.org/html/rfc4252)
- - [4253](https://tools.ietf.org/html/rfc4253)
- - [4254](https://tools.ietf.org/html/rfc4254)
+ - [4250](https://tools.ietf.org/html/rfc4250), [4251](https://tools.ietf.org/html/rfc4251), [4252](https://tools.ietf.org/html/rfc4252), [4253](https://tools.ietf.org/html/rfc4253), [4254](https://tools.ietf.org/html/rfc4254)

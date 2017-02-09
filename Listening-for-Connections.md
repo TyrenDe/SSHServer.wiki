@@ -23,7 +23,6 @@ So, create a new class called 'Server' at the root of the project and add the fo
                 .AddJsonFile("sshserver.json", optional: false)
                 .Build();
 
-
             m_LoggerFactory = new LoggerFactory();
             m_LoggerFactory.AddConsole(m_Configuration.GetSection("Logging"));
             m_Logger = m_LoggerFactory.CreateLogger("SSHServer");
@@ -104,7 +103,6 @@ And now, we just need to go setup the Main method to call these:
         public static void Main(string[] args)
         {
             Console.CancelKeyPress += Console_CancelKeyPress;
-
 
             Server server = new Server();
             server.Start();

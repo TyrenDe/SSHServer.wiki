@@ -1,8 +1,7 @@
 If you are following along with .NET Core, you can create an empty folder do this work.  If you are using another technology, you should use this section to create an empty console application and get ready to write code.
 
 Go to am empty folder:
-``
-mkdir src\SSHServer
+``mkdir src\SSHServer
 cd src\SSHServer
 dotnet new
 cd ..\..
@@ -29,5 +28,4 @@ Create VS solution
 - Create solution folder for: 'src' and 'test' and move projects into the correct folders
 
 Note: you may need to update the test\SSHServerTests\project.json to:
-	"dotnet-test-xunit": "2.2.0-preview2-build1029"
-``
+	"dotnet-test-xunit": "2.2.0-preview2-build1029"``

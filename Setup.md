@@ -1,7 +1,6 @@
 If you are following along with .NET Core, you can create an empty folder do this work.  If you are using another technology, you should use this section to create an empty console application and get ready to write code.
 
-Go to am empty folder:
-`
+Go to am empty folder
 mkdir src\SSHServer
 cd src\SSHServer
 dotnet new

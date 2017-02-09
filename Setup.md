@@ -25,4 +25,4 @@ dotnet test test\SSHServerTests</pre>
 <pre>Note: you may need to update the test\SSHServerTests\project.json to:
 	"dotnet-test-xunit": "2.2.0-preview2-build1029"</pre>
 
-After completing these steps, we should have everything setup as in the "Setup" tag in Git.
+After completing these steps, we should have everything setup as in the "[Setup](https://github.com/TyrenDe/SSHServer/releases/tag/Setup)" tag in Git.

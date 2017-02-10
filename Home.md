@@ -1,1 +1,1 @@
-Welcome to the SSHServer wiki!
+Welcome to the SSHServer wiki!  [Get Started](https://github.com/TyrenDe/SSHServer/wiki/001:-Home)

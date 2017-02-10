@@ -14,7 +14,7 @@ The rest of the fields are pretty simple: byte or array of bytes of some length.
 
 **packet_length**: This is the entire packet length, not including the MAC (which we will cover later, but isn't used for non-encrypted packets.)
 
-**padding_length**: This can be any value from 4-255, and it serves 2 purposes.  It helps make the entire packet the exact length of one block of the encryption algorithm.  This makes it easier to encrypt/decrypt one block at a time.  It also adds extra "random" data to the packet, which further obfuscates the packet and data.
+**padding_length**: This can be any value from 4 to 255, and it serves 2 purposes.  It helps make the entire packet the exact length of one block of the encryption algorithm.  This makes it easier to encrypt/decrypt one block at a time.  It also adds extra "random" data to the packet, which further obfuscates the packet and data.
 
 **payload**: This is the actual packet data.  We will be reading this data to reconstruct messages from the client, and build the data when we send packets.
 

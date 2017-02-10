@@ -26,3 +26,6 @@ For a clear drawing of the packet, please refer to the [SSH Wiki Page](https://e
 
 When a client first connects, nothing is encrypted and both sides are sending raw data.  This means, you don't need to worry about decompressing or decrypting the data at this point.  However, it is important to understand that the first thing both sides need to do is decide on a shared set of algorithms to use for each piece.  And to further complicate things, each direction can use a different algorithm. That is, the client could send a message to the server using one algorithm, but the server could potentially use a different algorithm for the return data.  In most cases, however, they will end up being the same in each direction.
 
+So, I think we know what we need to be able to read a packet from the socket and prepare to process is.  One other small note is that he protocol recommends a [maximum packet size](https://tools.ietf.org/html/rfc4253#section-6.1) of 35,000 bytes.  We can use this to set our receive and send buffer size to reasonable sizes. I chose 2 times the max packet size.
+
+In the next section [Reading a Packet](https://github.com/TyrenDe/SSHServer/wiki/008%3A-Reading a Packet), we'll add the code necessary to read a packet from the client.

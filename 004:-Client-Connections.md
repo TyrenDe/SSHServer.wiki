@@ -94,4 +94,4 @@ You can run and test this again, but it behaves the same as before.  However, we
 
 The latest code, at this point can be see at tag [Client Connections](https://github.com/TyrenDe/SSHServer/releases/tag/Client_Connections)
 
-When you are ready, go to the next section: [RFC 4253](RFC 4253)
+When you are ready, go to the next section: [RFC 4253](https://github.com/TyrenDe/SSHServer/wiki/005:-RFC-4253)

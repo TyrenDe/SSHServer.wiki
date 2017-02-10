@@ -145,4 +145,4 @@ dbug: 127.0.0.1:3305[0]
       Received ProtocolVersionExchange: SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.1
 </pre>
 
-Excellent! You can see the message you sent, and also the valid message received from the SSH client!  Section 5 of the RFC covers how to handle compatibility with other versions of the protocol, but we are only going to support 2.0, so we can skip with that section.  In the next topic, I'll cover the [6.  Binary Packet Protocol](https://github.com/TyrenDe/SSHServer/wiki/006:-Binary-Packet-Protocol) section of the RFC.
+Excellent! You can see the message you sent, and also the valid message received from the SSH client!  Section 5 of the RFC covers how to handle compatibility with other versions of the protocol, but we are only going to support 2.0, so we can skip with that section.  In the next topic, I'll cover the [6.  Binary Packet Protocol](https://github.com/TyrenDe/SSHServer/wiki/007:-Binary-Packet-Protocol) section of the RFC.

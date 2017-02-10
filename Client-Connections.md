@@ -90,6 +90,6 @@ Find the TODO comments for working with the clients and implement them:
 
 As you can see, we just create a new Client object for each connection and add it to a list. This list is then polled every time we poll the server.  And if, during that poll, a client gets disconnected, then we'll remove it from the list.   Finally, when the server is stopped, it disconnects all active clients and clears the list.
 
-You can run and test this again, but it behaves the same as before.  However, we are now ready to start reading data from the socket.  Then, we'll take a break and start discussing the RFCs.
+You can run and test this again, but it behaves the same as before.  However, we are now ready to start reading data from the socket, but first, we'll take a break and start discussing the RFCs.
 
 The latest code, at this point can be see at tag [Client Connections](https://github.com/TyrenDe/SSHServer/releases/tag/Client_Connections)

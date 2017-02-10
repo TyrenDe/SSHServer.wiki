@@ -13,9 +13,13 @@ That is it! Simple, right? Not exactly, and this is where I spent most of my tim
 The rest of the fields are pretty simple: byte or array of bytes of some length.
 
 **packet_length**: This is the entire packet length, not including the MAC (which we will cover later, but isn't used for non-encrypted packets.)
+
 **padding_length**: This can be any value from 4-255, and it serves 2 purposes.  It helps make the entire packet the exact length of one block of the encryption algorithm.  This makes it easier to encrypt/decrypt one block at a time.  It also adds extra "random" data to the packet, which further obfuscates the packet and data.
+
 **payload**: This is the actual packet data.  We will be reading this data to reconstruct messages from the client, and build the data when we send packets.
+
 **random padding**: This is the extra random padding we added.
+
 **mac**: Not used for unencryped packets, so we'll discuss this as we get to decryption and encryption, for now, it's omitted.
 
 When a client first connects, nothing is encrypted and both sides are sending raw data.  This means, you don't need to worry about decompressing or decrypting the data at this point.  However, it is important to understand that the first thing both sides need to do is decide on a shared set of algorithms to use for each piece.  And to further complicate things, each direction can use a different algorithm. That is, the client could send a message to the server using one algorithm, but the server could potentially use a different algorithm for the return data.  In most cases, however, they will end up being the same in each direction.

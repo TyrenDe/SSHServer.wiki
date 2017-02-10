@@ -22,5 +22,7 @@ The rest of the fields are pretty simple: byte or array of bytes of some length.
 
 **mac**: Not used for unencryped packets, so we'll discuss this as we get to decryption and encryption, for now, it's omitted.
 
+For a clear drawing of the packet, please refer to the [SSH Wiki Page](https://en.wikipedia.org/wiki/Secure_Shell#/media/File:Ssh_binary_packet_alt.svg)
+
 When a client first connects, nothing is encrypted and both sides are sending raw data.  This means, you don't need to worry about decompressing or decrypting the data at this point.  However, it is important to understand that the first thing both sides need to do is decide on a shared set of algorithms to use for each piece.  And to further complicate things, each direction can use a different algorithm. That is, the client could send a message to the server using one algorithm, but the server could potentially use a different algorithm for the return data.  In most cases, however, they will end up being the same in each direction.
 

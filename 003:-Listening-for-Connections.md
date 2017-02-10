@@ -136,4 +136,4 @@ dbug: SSHServer[0]
 
 And that brings us to the end of this section! See tag [Listening_For_Connections](https://github.com/TyrenDe/SSHServer/releases/tag/Listening_For_Connections) for the source at this point.
 
-Next up, we need to manage the [Client Connections](Client Connections) to ensure each one is tracked.
+Next up, we need to manage the [Client Connections](https://github.com/TyrenDe/SSHServer/wiki/004:-Client-Connections) to ensure each one is tracked.

@@ -12,4 +12,4 @@ While I am using C#, I think that the basic structure will be done in a way that
 - RFCs
  - [4250](https://tools.ietf.org/html/rfc4250), [4251](https://tools.ietf.org/html/rfc4251), [4252](https://tools.ietf.org/html/rfc4252), [4253](https://tools.ietf.org/html/rfc4253), [4254](https://tools.ietf.org/html/rfc4254)
 
-Let's get started -> [Setup](002:-Setup)
+Let's get started -> [Setup](https://github.com/TyrenDe/SSHServer/wiki/002:-Setup)

@@ -44,4 +44,4 @@ At this point we need to take the packet payload that we read previously load it
 
 We will also need to make a ByteWriter helper class that will is just a wrapper for MemoryStream for writing to a stream in the expected format.  The server will use this when it sends a packet to the client to convert a packet into a byte[] for sending.
 
-So, up next, [Sending A Packet](https://github.com/TyrenDe/SSHServer/wiki/010%3Sending-A-Packet)
+So, up next, [Sending A Packet](https://github.com/TyrenDe/SSHServer/wiki/010%3A-Sending-A-Packet)

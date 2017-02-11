@@ -37,3 +37,8 @@ languages stoc:
 first_kex_follows:  0
 reserved:  0
 </pre>
+
+At the same time, the server sends it's list of supported algorithms to the client, and they pick the best matches.  If one cannot be found for any of the categories, both client and server should disconnect.
+
+
+**More Coming Soon**

@@ -40,5 +40,8 @@ reserved:  0
 
 At the same time, the server sends it's list of supported algorithms to the client, and they pick the best matches.  If one cannot be found for any of the categories, both client and server should disconnect.
 
+At this point we need to take the packet payload that we read previously load it into the correct type for processing.  I like to use reflection offered by the .NET framework to make this easy.  I will reflect over all classes that inherit from the abstract class Packet and create an instance of them, then use that to look at the Packet Type, and use that to save a dictionary of packet type to class.  Then, when a packet comes in, I will use this dictionary to find the correct type, create an instance of it, and let it parse it's own payload.  I like this mechanism because it requires no work to add support for new packets.  Other languages will have different mechanisms that can/should be used. It might be easier for C++ or Rust to just process the raw bytes as you need them.
 
-**More Coming Soon**
+We will also need to make a ByteWriter helper class that will is just a wrapper for MemoryStream for writing to a stream in the expected format.  The server will use this when it sends a packet to the client to convert a packet into a byte[] for sending.
+
+So, up next, [Sending A Packet](https://github.com/TyrenDe/SSHServer/wiki/010%3Sending-A-Packet)

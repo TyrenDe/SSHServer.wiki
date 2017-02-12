@@ -44,4 +44,56 @@ The purpose of the host (public) key algorithm is to allow the server to provide
 
 Finally, the host key is also used to generating part of the exchange hash.  We'll cover this in more detail when we implement our ssh-rsa provider.
 
-####test####
+####Encryption or Ciphers####
+This is one of the core pieces of SSH.  The part where we choose how we will encrypt the data.  This is covered in [6.3. Encryption](https://tools.ietf.org/html/rfc4253#section-6.3).  And you can see the required cipher 3des-cbc, however it is quoted from the RFC:
+> At some future time, it is expected that another algorithm, one with better strength, will become so prevalent and ubiquitous that the use of "3des-cbc" will be deprecated by another STANDARDS ACTION.
+
+And OpenSSH supports:
+<pre>
+chacha20-poly1305@openssh.com
+aes128-ctr
+aes192-ctr
+aes256-ctr
+aes128-gcm@openssh.com
+aes256-gcm@openssh.com
+aes128-cbc
+aes192-cbc
+aes256-cbc
+3des-cbc
+</pre>
+
+So, we will add 3des-cbc, but you should consider other options too.  There are a few pieces of each cipher algorithm.  Each one has a specific block size.  This block size is size of one encrypted block.  When decrypting, you can decrypt each block if desired. We use this fact when reading the beginning of the packet to just decrypt the packet header.
+
+Each cipher will have a set key size. This is the size of the key necessary to see the algorithm.  Each cipher needs to be able to have the server set their key (which is received from the KEX chosen above). And finally, a way to encrypt and decrypt the data.
+
+It is worth noting that there are two entries in the KEX_INIT packet for ciphers. One is for supported ciphers from client to server and the other is for supported ciphers from server to client.  This means it is possible to use different algorithms for receiving and sending.  However, in practice, they are almost always the same algorithm, but with different keys.
+
+####MAC Algorithms####
+At the end of each packet is a hash that can be used to confirm it came from the server and that it wasn't altered in transit.  This is covered in [6.4. Data Integrity](https://tools.ietf.org/html/rfc4253#section-6.4).  The RFC lists hmac-sha1 as required and OpenSSH supports:
+<pre>
+umac-64-etm@openssh.com
+umac-128-etm@openssh.com
+hmac-sha2-256-etm@openssh.com
+hmac-sha2-512-etm@openssh.com
+hmac-sha1-etm@openssh.com
+umac-64@openssh.com
+umac-128@openssh.com
+hmac-sha2-256
+hmac-sha2-512
+hmac-sha1
+</pre>
+
+Each MAC algorithm has a set length, this allows each side to know exactly how big the MAC should be.  Until an algorithm is chosen, there should be no MAC added (0 bytes).  All MAC algorithms have a set key size, a digest length, a way to set the key which is created during KEX, and finally a way to compute the hash for a given payload and packet number.  As with ciphers, it is possible to have a different algorithm used for client to server and server to client, but generally, they are the same algorithm with different keys.
+
+####Compression Algorithms####
+The last algorithm that is selected during KEX is used to compress the payload (and only the payload) of the packet.  This is covered in the RFC section [6.2. Compression](https://tools.ietf.org/html/rfc4253#section-6.2).  By default it will be assumed to be none, which means, you don't need to actually support compression.  OpenSSH supports:
+<pre>
+none
+zlib@openssh.com
+zlib
+</pre>
+
+For our server, we'll just implement provider of none to allow for compression support later.  The compression algorithm needs to be able to compress and decompress any block of data.  As with the cipher and MAC algorithms, the compression algorithm can be different between the send and receive, but is generally the same.
+
+####Summary####
+This is a lot of information to digest, but the purpose of the KEX_INIT packet is for both client and server to decide the best algorithms to use.  After each side sends this packet, both sides should know the best algorithms to use for each type and direction.  We are now ready to begin the key exchange.  The first step of this, is the client sending a SSH_MSG_KEXDH_INIT packet and waiting for the server to send a SSH_MSG_KEXDH_REPLY. But before we can do this, we need to implement one of each algorithm!  So, up next, we will [Implement diffie-hellman-group14-sha1](https://github.com/TyrenDe/SSHServer/wiki/012%3A-Implement-Diffie-Hellman-Group14-SHA1).

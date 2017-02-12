@@ -287,3 +287,115 @@ public class KexInit : Packet
     }
 </pre>
 
+Wow, getting closer. Now we'll add a little C# Reflection magic to store a dictionary of packet types to map to the C# class:
+<pre>
+        private static Dictionary<PacketType, Type> s_PacketTypes = new Dictionary<PacketType, Type>();
+
+        static Packet()
+        {
+            var packets = Assembly.GetEntryAssembly().GetTypes().Where(t => typeof(Packet).IsAssignableFrom(t));
+            foreach(var packet in packets)
+            {
+                try
+                {
+                    Packet packetInstance = Activator.CreateInstance(packet) as Packet;
+                    s_PacketTypes[packetInstance.PacketType] = packet;
+                }
+                catch { }
+            }
+        }
+</pre>
+
+Now we can update our ReadPacket() method to create a packet and load it:
+<pre>
+            using (ByteReader packetReader = new ByteReader(payload))
+            {
+                PacketType type = (PacketType)packetReader.GetByte();
+
+                if (s_PacketTypes.ContainsKey(type))
+                {
+
+                    Packet packet = Activator.CreateInstance(s_PacketTypes[type]) as Packet;
+                    packet.Load(packetReader);
+                    
+                    // TODO: Store the packet sequence for use later
+
+                    return packet;
+                }
+            }
+</pre>
+
+I also added a log to print the packet type when we receive it in Client:
+<pre>
+    m_Logger.LogDebug($"Received Packet: {packet.PacketType}");
+</pre>
+
+The last order of business for this long and code filled section is to send our KexInit packet to the client.
+<pre>
+    ...
+    private KexInit m_KexInitServerToClient = new KexInit();
+    ...
+            public Client(Socket socket, ILogger logger)
+        {
+            m_Socket = socket;
+            m_Logger = logger;
+
+            // TODO: Add supported algoritms to m_KexInitServerToClient
+
+            const int socketBufferSize = 2 * Packet.MaxPacketSize;
+            m_Socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.SendBuffer, socketBufferSize);
+            m_Socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReceiveBuffer, socketBufferSize);
+            m_Socket.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.NoDelay, true);
+            m_Socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.DontLinger, true);
+
+            // 4.2.Protocol Version Exchange - https://tools.ietf.org/html/rfc4253#section-4.2
+            Send($"{Server.ProtocolVersionExchange}\r\n");
+
+            // 7.1.  Algorithm Negotiation - https://tools.ietf.org/html/rfc4253#section-7.1
+            Send(m_KexInitServerToClient);
+        }
+        ...
+        public void Send(Packet packet)
+        {
+            Send(packet.ToByteArray());
+        }
+</pre>
+
+With all of this added, we should be able to run our code and see:
+<pre>
+info: SSHServer[0]
+      Starting up...
+info: SSHServer[0]
+      Listening on port: 22
+dbug: SSHServer[0]
+      New Client: 127.0.0.1:30460
+dbug: 127.0.0.1:30460[0]
+      Sending raw string: SSH-2.0-SSHServer
+dbug: 127.0.0.1:30460[0]
+      Received ProtocolVersionExchange: SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.1
+dbug: 127.0.0.1:30460[0]
+      Received Packet: SSH_MSG_KEXINIT
+dbug: 127.0.0.1:30460[0]
+      Disconnected
+</pre>
+
+And OpenSSH with full debugging info shows:
+<pre>
+debug2: peer server KEXINIT proposal
+debug2: KEX algorithms:
+debug2: host key algorithms:
+debug2: ciphers ctos:
+debug2: ciphers stoc:
+debug2: MACs ctos:
+debug2: MACs stoc:
+debug2: compression ctos:
+debug2: compression stoc:
+debug2: languages ctos:
+debug2: languages stoc:
+debug2: first_kex_follows 0
+debug2: reserved 0
+debug1: kex: algorithm: (no match)
+Unable to negotiate with 127.0.0.1 port 22: no matching key exchange method found. Their offer:
+</pre>
+
+So, it clearly received are empty lists and decided to disconnect as it has no way to securely communicate with us. WOW, so much progress!  Next, we'll have to talk about all of the pieces we need such as: KEX, Host Key, Ciphers, MACs, and Compression algorithms! When you are ready, process to [The Algorithms](https://github.com/TyrenDe/SSHServer/wiki/011%3A-The Algorithms)

@@ -332,10 +332,10 @@ I also added a log to print the packet type when we receive it in Client:
 
 The last order of business for this long and code filled section is to send our KexInit packet to the client.
 <pre>
-    ...
-    private KexInit m_KexInitServerToClient = new KexInit();
-    ...
-            public Client(Socket socket, ILogger logger)
+        ...
+        private KexInit m_KexInitServerToClient = new KexInit();
+        ...
+        public Client(Socket socket, ILogger logger)
         {
             m_Socket = socket;
             m_Logger = logger;
@@ -359,6 +359,7 @@ The last order of business for this long and code filled section is to send our 
         {
             Send(packet.ToByteArray());
         }
+        ...
 </pre>
 
 With all of this added, we should be able to run our code and see:

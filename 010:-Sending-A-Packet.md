@@ -31,7 +31,7 @@ We are going to start by creating our first packet class, **KexInit**.  This cla
     }
 </pre>
 
-Then we need to add the PacketType abstract property to the Packet class to force all type that inherit this to specify their PacketType:
+Then we need to add the PacketType abstract property to the Packet class to force all types that inherit this to specify their PacketType:
 <pre>
     public abstract class Packet
     {

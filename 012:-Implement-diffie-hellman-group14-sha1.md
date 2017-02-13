@@ -169,4 +169,4 @@ debug1: kex: host key algorithm: (no match)
 Unable to negotiate with 127.0.0.1 port 22: no matching host key type found. Their offer:
 </pre>
 
-They received our offer and support of the diffie-hellman-group14-sha1 algorithm and selected it! Sadly, they stopped because they don't see a matching host key algorithm. The code to this point can be seen at tag [Add_Diffie_Hellman_Group14_SHA1](https://github.com/TyrenDe/SSHServer/releases/tag/Add_Diffie_Hellman_Group14_SHA1).  In the next section, we'll add our [sha-rsa host key algorithm](https://github.com/TyrenDe/SSHServer/wiki/013%3A-Implement-sha-rsa) support.
+They received our offer and support of the diffie-hellman-group14-sha1 algorithm and selected it! Sadly, they stopped because they don't see a matching host key algorithm. The code to this point can be seen at tag [Add_Diffie_Hellman_Group14_SHA1](https://github.com/TyrenDe/SSHServer/releases/tag/Add_Diffie_Hellman_Group14_SHA1).  In the next section, we'll add our [ssh-rsa host key algorithm](https://github.com/TyrenDe/SSHServer/wiki/013%3A-Implement-ssh-rsa) support.

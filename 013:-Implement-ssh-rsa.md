@@ -199,4 +199,4 @@ debug1: kex: host key algorithm: ssh-rsa
 Unable to negotiate with 127.0.0.1 port 22: no matching cipher found. Their offer:
 </pre>
 
-Now, OpenSSH sees our new host key algorithm and has selected it, but it can't find our next piece, the cipher! So, in the next page we'll [implement 3des-cbc](https://github.com/TyrenDe/SSHServer/wiki/014%3A-Implement-3des-cbc).
+Now, OpenSSH sees our new host key algorithm and has selected it, but it can't find our next piece, the cipher! The code for this section can be viewed at with the tag [Implement_SSH-RSA](https://github.com/TyrenDe/SSHServer/releases/tag/Implement_SSH-RSA). On the next page we'll [implement 3des-cbc](https://github.com/TyrenDe/SSHServer/wiki/014%3A-Implement-3des-cbc).

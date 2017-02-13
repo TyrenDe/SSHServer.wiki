@@ -98,7 +98,6 @@ Once we do this, it will enable the ability to load the ssh-rsa XML document key
 
         public byte[] CreateKeyAndCertificatesData()
         {
-
             //    The "ssh-rsa" key format has the following specific encoding:
             //          string    "ssh-rsa"
             //          mpint e
@@ -116,6 +115,11 @@ Once we do this, it will enable the ability to load the ssh-rsa XML document key
 
         public byte[] CreateSignatureData(byte[] value)
         {
+            // Signing and verifying using this key format is performed according to
+            // the RSASSA-PKCS1-v1_5 scheme in [RFC3447] using the SHA-1 hash.
+            // The resulting signature is encoded as follows:
+            //      string    "ssh-rsa"
+            //      string    rsa_signature_blob
             using (ByteWriter writer = new ByteWriter())
             {
                 writer.WriteString(Name);

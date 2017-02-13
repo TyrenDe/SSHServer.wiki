@@ -213,4 +213,4 @@ debug1: kex: host key algorithm: ssh-rsa
 Unable to negotiate with 127.0.0.1 port 22: no matching MAC found. Their offer:
 </pre>
 
-It sees our new 3des-cbc algoritm for both Client to Server (ctos) and Server to Client (stoc).  The code to this point can be seen at the tag []().  Now we need to agree on a MAC algorithm, and we will [implement hmac-sha1](https://github.com/TyrenDe/SSHServer/wiki/015%3A-Implement-hmac-sha1).
+It sees our new 3des-cbc algoritm for both Client to Server (ctos) and Server to Client (stoc).  The code to this point can be seen at the tag [Implement_3des-cbc](https://github.com/TyrenDe/SSHServer/releases/tag/Implement_3des-cbc).  Now we need to agree on a MAC algorithm, and we will [implement hmac-sha1](https://github.com/TyrenDe/SSHServer/wiki/015%3A-Implement-hmac-sha1).

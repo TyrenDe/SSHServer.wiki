@@ -55,3 +55,144 @@ Now, add a new class to the HostKeyAlgorithms folder called SSHRSA and implement
     }
 </pre>
 
+At this point, we'll need to edit the project.json to add XmlDocument capabilities:
+<pre>
+    "System.Xml.XmlDocument": "4.0.1"
+</pre>
+
+Once we do this, it will enable the ability to load the ssh-rsa XML document key.  In ImportKey() we will read all the relevant properties and set the values on our RSA cryptography object. CreateKeyAndCertificatesData() is used to generate key and certificate data to send to the client. And CreateSignatureData() signs a block of data with the correct key.
+<pre>
+    public class SSHRSA : IHostKeyAlgorithm
+    {
+        private readonly RSA m_RSA = RSA.Create();
+
+        public string Name
+        {
+            get
+            {
+                return "ssh-rsa";
+            }
+        }
+
+        public void ImportKey(string keyXml)
+        {
+            XmlDocument doc = new XmlDocument();
+            doc.LoadXml(keyXml);
+
+            XmlElement root = doc["RSAKeyValue"];
+
+            RSAParameters p = new RSAParameters()
+            {
+                Modulus = Convert.FromBase64String(root["Modulus"].InnerText),
+                Exponent = Convert.FromBase64String(root["Exponent"].InnerText),
+                P = Convert.FromBase64String(root["P"].InnerText),
+                Q = Convert.FromBase64String(root["Q"].InnerText),
+                DP = Convert.FromBase64String(root["DP"].InnerText),
+                DQ = Convert.FromBase64String(root["DQ"].InnerText),
+                InverseQ = Convert.FromBase64String(root["InverseQ"].InnerText),
+                D = Convert.FromBase64String(root["D"].InnerText)
+            };
+
+            m_RSA.ImportParameters(p);
+        }
+
+        public byte[] CreateKeyAndCertificatesData()
+        {
+
+            //    The "ssh-rsa" key format has the following specific encoding:
+            //          string    "ssh-rsa"
+            //          mpint e
+            //          mpint n
+            RSAParameters parameters = m_RSA.ExportParameters(false);
+
+            using (ByteWriter writer = new ByteWriter())
+            {
+                writer.WriteString(Name);
+                writer.WriteMPInt(parameters.Exponent);
+                writer.WriteMPInt(parameters.Modulus);
+                return writer.ToByteArray();
+            }
+        }
+
+        public byte[] CreateSignatureData(byte[] value)
+        {
+            using (ByteWriter writer = new ByteWriter())
+            {
+                writer.WriteString(Name);
+                writer.WriteBytes(m_RSA.SignData(value, HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1));
+                return writer.ToByteArray();
+            }
+        }
+    }
+</pre>
+
+Now edit the Server to add a dictionary to store our name to key lookup and the list of SupportedHostKeyAlgorithms. We also need to read the keys from the configuration and fill the dictionary with values.  We'll also add a nice generic helper to create an instance of any of our algorithm types, and in here, we'll set the key for our IHostKeyAlgorithm types.
+<pre>
+    public class Server
+    {
+        ...
+        private static Dictionary<string, string> s_HostKeys = new Dictionary<string, string>();
+        ...
+        public static IReadOnlyList<Type> SupportedHostKeyAlgorithms { get; private set; } = new List<Type>()
+        {
+            typeof(SSHRSA)
+        };
+        ...
+
+        public Server()
+        {
+            m_Configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("sshserver.json", optional: false)
+                .Build();
+
+            m_LoggerFactory = new LoggerFactory();
+            m_LoggerFactory.AddConsole(m_Configuration.GetSection("Logging"));
+            m_Logger = m_LoggerFactory.CreateLogger("SSHServer");
+
+            IConfigurationSection keys = m_Configuration.GetSection("keys");
+            foreach (IConfigurationSection key in keys.GetChildren())
+            {
+                s_HostKeys[key.Key] = key.Value;
+            }
+        }
+        ...
+        public static T GetType<T>(IReadOnlyList<Type> types, string selected) where T : class
+        {
+            foreach (Type type in types)
+            {
+                IAlgorithm algo = Activator.CreateInstance(type) as IAlgorithm;
+                if (algo.Name.Equals(selected, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (algo is IHostKeyAlgorithm)
+                    {
+                        ((IHostKeyAlgorithm)algo).ImportKey(s_HostKeys[algo.Name]);
+                    }
+
+                    return algo as T;
+                }
+            }
+
+            return default(T);
+        }
+        ...
+    }
+</pre>
+
+The last thing we need to do is add this algorithm to the KEX_INIT packet we send the client:
+<pre>
+    m_KexInitServerToClient.ServerHostKeyAlgorithms.AddRange(Server.GetNames(Server.SupportedHostKeyAlgorithms));
+</pre>
+
+At this point, the server behaves exactly as before, but now our OpenSSH log has:
+<pre>
+debug2: peer server KEXINIT proposal
+debug2: KEX algorithms: diffie-hellman-group14-sha1
+debug2: host key algorithms: ssh-rsa
+...
+debug1: kex: algorithm: diffie-hellman-group14-sha1
+debug1: kex: host key algorithm: ssh-rsa
+Unable to negotiate with 127.0.0.1 port 22: no matching cipher found. Their offer:
+</pre>
+
+Now, OpenSSH sees our new host key algorithm and has selected it, but it can't find our next piece, the cipher! So, in the next page we'll [implement 3des-cbc](https://github.com/TyrenDe/SSHServer/wiki/014%3A-Implement-3des-cbc).

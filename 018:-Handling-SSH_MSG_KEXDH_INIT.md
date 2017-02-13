@@ -322,8 +322,52 @@ And add a handler for NewKeys:
 </pre>
 
 All we do is swap the pending exchange context and make it the active exchange context, then clear the pending context.  OH! CRAP! I almost forgot, we have a lot of TODO comments we need to look at! Let's review the Packet's ReadPacket() method for TODO!
+
 > // TODO: Get the block size based on the ClientToServer cipher
 
-We need to find these and actually do it, but to do this, we need to provide the current exchange context among other things! After thinking about this, I think it's best to refactor this method over to the Client class to handle.  This is going to be a big change. I recommend you review the [commit ????](). Sorry about that refactor, but the code thanks us.
+We need to find these and actually do it, but to do this, we need to provide the current exchange context among other things! After thinking about this, I think it's best to refactor this method over to the Client class to handle.  This is a big change. I recommend you review the [commit 927e907](https://github.com/TyrenDe/SSHServer/commit/927e907b7f89ec0de1958bed16fed83a0666fe97) for differences! Sorry about that refactor, but the code will thank us later.
 
-**MORE COMING SOON**
+A few things to call out from the commit:
+> I found a problem with the TripleDESCBC provider.  The CryptoStream didn't work when called a second time.  Some Crypto providers have state, so flushing and closing the stream must cause issues. I have fixed this by calling TransformBlock directly.
+
+> DiffieHellmanGroup14SHA1 had a few issues with the way to converted BitIntegers to bytes and back.  I fixed this up in the refactor.
+
+> Client saw the most changes as I moved the Packet parsing into there, and implemented most of the TODO blocks to Decrypt and Decompress as necessary.  I also moved the Send Packet logic into here and wired up the Encrypt and Compress methods as necessary.  You will also see Packet Sequence numbers being tracked. These are necessary for the MAC checking.  Everytime the server sends a packet, it increases it's sent sequence number.   Every time the server receives a packet it increments the received sequence number.
+
+Now, however, when we run the server and connect with OpenSSH!
+<pre>
+...
+dbug: 127.0.0.1:17263[0]
+      Received Packet: SSH_MSG_KEXDH_INIT
+dbug: 127.0.0.1:17263[0]
+      Received KexDHInit
+dbug: 127.0.0.1:17263[0]
+      Received Packet: SSH_MSG_NEWKEYS
+dbug: 127.0.0.1:17263[0]
+      Received NewKeys
+</pre>
+
+We received the NewKeys message, this means we swapped in our new algorithms. What you don't see is, the client sent us another packet, and we did read it correctly. If we hadn't, we would have shown an error and disconnected!  And OpenSSH is saying:
+<pre>
+debug1: expecting SSH2_MSG_KEXDH_REPLY
+debug3: receive packet: type 31
+debug1: Server host key: ssh-rsa SHA256:HMfYoW55M+82Gm0u7ORH/aMOng2fQvBVY1sROeeBQUI
+...
+debug3: load_hostkeys: loaded 1 keys from localhost
+debug1: Host 'localhost' is known and matches the RSA host key.
+...
+debug2: bits set: 1003/2048
+debug3: send packet: type 21
+debug2: set_newkeys: mode 1
+debug1: rekey after 134217728 blocks
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: expecting SSH2_MSG_NEWKEYS
+debug3: receive packet: type 21
+debug2: set_newkeys: mode 0
+debug1: rekey after 134217728 blocks
+debug1: SSH2_MSG_NEWKEYS received
+...
+debug3: send packet: type 5
+</pre>
+
+So clearly, it got our message with our identification AND it received our NEWKEYS, then it sent us a packet type 5 (SSH_MSG_SERVICE_REQUEST).  Sorry I wasn't able to keep this section cleaner and shorter and if you get confused, let me know.  The source for this checkpoint is tagged [Handling_SSH_MSG_KEXDH_INIT](https://github.com/TyrenDe/SSHServer/releases/tag/Handling_SSH_MSG_KEXDH_INIT).  Believe it or not, we are pretty much done! We have received an encrypted packet and decoded it successfully! However, we should probably send a reply back to the client to at least decline all services for now.  We should also clean up the rest of our TODOs so we can better support the protocol.  In the next section we'll [wrap up](https://github.com/TyrenDe/SSHServer/wiki/019%3A-Wrap-Up).

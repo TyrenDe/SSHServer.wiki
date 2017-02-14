@@ -173,4 +173,4 @@ The RFC explains that [key re-exchange](https://tools.ietf.org/html/rfc4253#sect
     }
 </pre>
 
-This is a lot of little changes, but basically, track the total bytes sent or received.  Track the time we should reconsider.  Then after every set of packets we process in Poll(), we should CondiderReExchange().  If we do decide to re-exchange, then create a new pending ExchangeContext and send our KEXINIT to the client.  When we get a NewKeys, we reset all tracked values.
+This is a lot of little changes, but basically, track the total bytes sent or received.  Track the time we should reconsider.  Then after every set of packets we process in Poll(), we should CondiderReExchange().  If we do decide to re-exchange, then create a new pending ExchangeContext and send our KEXINIT to the client.  When we get a NewKeys, we reset all tracked values.  This doesn't have any impact the the output of the server or OpenSSH, but it should work.

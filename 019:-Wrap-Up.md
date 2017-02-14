@@ -174,3 +174,42 @@ The RFC explains that [key re-exchange](https://tools.ietf.org/html/rfc4253#sect
 </pre>
 
 This is a lot of little changes, but basically, track the total bytes sent or received.  Track the time we should reconsider.  Then after every set of packets we process in Poll(), we should CondiderReExchange().  If we do decide to re-exchange, then create a new pending ExchangeContext and send our KEXINIT to the client.  When we get a NewKeys, we reset all tracked values.  This doesn't have any impact the the output of the server or OpenSSH, but it should work.
+
+####Validate Client Protocol Version Exchange####
+As described in the RFC [4.2.  Protocol Version Exchange](https://tools.ietf.org/html/rfc4253#section-4.2), we should ensure the client sent us a valid Protocol Version Exchange value.  A simple string parser should be good enough:
+<pre>
+    public class Client
+    {
+        ...
+        public void Poll()
+        {
+            ...
+                        ReadProtocolVersionExchange();
+                        if (m_HasCompletedProtocolVersionExchange)
+                        {
+                            // TODO: Consider processing Protocol Version Exchange for validity
+                            m_Logger.LogDebug($"Received ProtocolVersionExchange: {m_ProtocolVersionExchange}");
+                            ValidateProtocolVersionExchange();
+                        }
+            ...
+        }
+        ...
+        private void ValidateProtocolVersionExchange()
+        {
+            // https://tools.ietf.org/html/rfc4253#section-4.2
+            //SSH-protoversion-softwareversion SP comments
+
+            string[] pveParts = m_ProtocolVersionExchange.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (pveParts.Length == 0)
+                throw new UnauthorizedAccessException("Invalid Protocol Version Exchange was received - No Data");
+
+            string[] versionParts = pveParts[0].Split(new char[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+            if (versionParts.Length < 3)
+                throw new UnauthorizedAccessException($"Invalid Protocol Version Exchange was received - Not enough dashes - {pveParts[0]}");
+
+            if (versionParts[1] != "2.0")
+                throw new UnauthorizedAccessException($"Invalid Protocol Version Exchange was received - Unsupported Version - {versionParts[1]}");
+
+            // If we get here, all is well!
+        }
+</pre>

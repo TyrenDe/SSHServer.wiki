@@ -27,7 +27,7 @@ In this section, we will try to wrap of a few last details and then I may write 
     }
 </pre>
 
-Now we find the places in our code where our TODO comments tell us to send this message.
+Now we find the places in our code where our TODO comments tell us to send this message.  Notice that the RFC specifically says we are to ignore these messages. It does not tell you to disconnect the client.
 <pre>
     public class Client
     {

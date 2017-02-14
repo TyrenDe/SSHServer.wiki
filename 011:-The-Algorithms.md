@@ -17,7 +17,7 @@ It does support diffie-hellman-group14-sha1, but the other one seems to be misna
 
 The purpose of the KEX is to decide on a mechanism that will allow the client and server to politely exchange private keys.  The diffie-hellman exchange is described in [8. Diffie-Hellman Key Exchange](https://tools.ietf.org/html/rfc4253#section-8).  It is basically a mechanism for generating a set of hashes based on well known values.  We will cover this in detail when we implement our KEX algorithm.  However, once the KEX is done, then both sides will send one more packet (SSH_MSG_NEWKEYS) before switching to the selected algorithm sets.
 
-Finally, at any time, either side may choose to trigger another KEX.  The RFC recommends doing this after 24 hours of connectivity or after 1GB of transferred data.
+Finally, at any time, either side may choose to trigger another KEX.  The RFC recommends doing this after 1 hour of connectivity or after 1 gigabyte of transferred data.
 
 ####Host Key Algorithms####
 I found this to be confusing, but mostly because it wasn't really explained in the RFC.  The host key algorithm is referred to as [6.6. Public Key Algorithms](https://tools.ietf.org/html/rfc4253#section-6.6).  The RFC requires ssh-dss and recommends ssh-rsa.

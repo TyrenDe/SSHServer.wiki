@@ -213,3 +213,5 @@ As described in the RFC [4.2.  Protocol Version Exchange](https://tools.ietf.org
             // If we get here, all is well!
         }
 </pre>
+
+There is one more feature that I want to add, but it is big enough to require it's own section.  So, the code for this is tagged with [Wrap_Up_Unimplemented_And_TODOs](https://github.com/TyrenDe/SSHServer/releases/tag/Wrap_Up_Unimplemented_And_TODOs).  In the next section we'll cover adding an SSHServerException and refactor all exceptions in the code to allow us to provide a [disconnect message](https://github.com/TyrenDe/SSHServer/wiki/020%3A-Disconnect-Message) to the client.

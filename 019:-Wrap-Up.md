@@ -40,6 +40,8 @@ Now we find the places in our code where our TODO comments tell us to send this 
             }
             catch(RuntimeBinderException)
             {
+                m_Logger.LogWarning($"Unhandled packet type: {packet.PacketType}");
+
                 Unimplemented unimplemented = new Unimplemented()
                 {
                     RejectedPacketNumber = packet.PacketSequence
@@ -51,11 +53,27 @@ Now we find the places in our code where our TODO comments tell us to send this 
         public Packet ReadPacket()
         {
             ...
-            Unimplemented unimplemented = new Unimplemented()
+            using (ByteReader packetReader = new ByteReader(payload))
             {
-                RejectedPacketNumber = packetNumber
-            };
-            Send(unimplemented);
+                PacketType type = (PacketType)packetReader.GetByte();
+
+                if (Packet.PacketTypes.ContainsKey(type))
+                {
+
+                    Packet packet = Activator.CreateInstance(Packet.PacketTypes[type]) as Packet;
+                    packet.Load(packetReader);
+                    packet.PacketSequence = packetNumber;
+                    return packet;
+                }
+
+                m_Logger.LogWarning($"Unimplemented packet type: {type}");
+
+                Unimplemented unimplemented = new Unimplemented()
+                {
+                    RejectedPacketNumber = packetNumber
+                };
+                Send(unimplemented);
+            }
 
             return null;
         }

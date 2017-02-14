@@ -98,4 +98,79 @@ debug3: receive packet: type 3
 debug1: Received SSH2_MSG_UNIMPLEMENTED for 3
 </pre>
 
-####
+####Key Re-Exchange####
+The RFC explains that [key re-exchange](https://tools.ietf.org/html/rfc4253#section-9) should be considered after 1 hour of connectivity or 1 gigabyte of data transferred.  So we will want to track the total bytes sent and received and the date/time we need to re-exchange our keys. We need to add a few things to the Client code to facilitate this:
+<pre>
+    public class Client
+    {
+        ...
+        private long m_TotalBytesTransferred = 0;
+        private DateTime m_KeyTimeout = DateTime.UtcNow.AddHours(1);
+        ...
+        public void Poll()
+        {
+            ...
+                        Packet packet = ReadPacket();
+                        while (packet != null)
+                        {
+                            m_Logger.LogDebug($"Received Packet: {packet.PacketType}");
+                            HandlePacket(packet);
+                            packet = ReadPacket();
+                        }
+
+                        ConsiderReExchange();
+            ...
+        }
+        ...
+        private void HandleSpecificPacket(NewKeys packet)
+        {
+            m_Logger.LogDebug("Received NewKeys");
+
+            m_ActiveExchangeContext = m_PendingExchangeContext;
+            m_PendingExchangeContext = null;
+
+            // Reset re-exchange values
+            m_TotalBytesTransferred = 0;
+            m_KeyTimeout = DateTime.UtcNow.AddHours(1);
+        }
+        ...
+        private void Send(byte[] data)
+        {
+            if (!IsConnected)
+                return;
+
+            // Increase bytes transferred
+            m_TotalBytesTransferred += data.Length;
+
+            m_Socket.Send(data);
+        }
+        ...
+        public Packet ReadPacket()
+        {
+            ...
+            uint payloadLength = packetLength - paddingLength - 1;
+            byte[] fullPacket = firstBlock.Concat(restOfPacket).ToArray();
+
+            // Track total bytes read
+            m_TotalBytesTransferred += fullPacket.Length;
+            ...
+        }
+        ...
+        private void ConsiderReExchange()
+        {
+            const long OneGB = (1024 * 1024 * 1024);
+            if ((m_TotalBytesTransferred > OneGB) || (m_KeyTimeout < DateTime.UtcNow))
+            {
+                // Time to get new keys!
+                m_TotalBytesTransferred = 0;
+                m_KeyTimeout = DateTime.UtcNow.AddHours(1);
+
+                m_Logger.LogDebug("Trigger re-exchange from server");
+                m_PendingExchangeContext = new ExchangeContext();
+                Send(m_KexInitServerToClient);
+            }
+        }
+    }
+</pre>
+
+This is a lot of little changes, but basically, track the total bytes sent or received.  Track the time we should reconsider.  Then after every set of packets we process in Poll(), we should CondiderReExchange().  If we do decide to re-exchange, then create a new pending ExchangeContext and send our KEXINIT to the client.  When we get a NewKeys, we reset all tracked values.

@@ -53,7 +53,7 @@ Now we need to go ahead and write the Send() method, which is pretty simple:
 
 Excellent! Now the last piece is updating our Poll() method to read the client's Protocol Version:
 <pre>
-public void Poll()
+        public void Poll()
         {
             if (!IsConnected)
                 return;

@@ -105,7 +105,7 @@ All we need to do now is fill in the values for the hmac-sha1.  The comments in 
 
 Now open Server and add the SupportedMACAlgorithms:
 <pre>
-        public static IReadOnlyList<Type> SupportedMACAlgorithms { get; private set; } = new List<Type>()
+        public static IReadOnlyList&lt;Type&gt; SupportedMACAlgorithms { get; private set; } = new List&lt;Type&gt;()
         {
             typeof(HMACSHA1)
         };

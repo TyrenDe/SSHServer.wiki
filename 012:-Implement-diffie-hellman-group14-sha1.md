@@ -136,12 +136,12 @@ Now, let's add a few thing to the Server class:
     public class Server
     {
         ...
-        public static IReadOnlyList<Type> SupportedKexAlgorithms { get; private set; } = new List<Type>() 
+        public static IReadOnlyList&lt;Type&gt; SupportedKexAlgorithms { get; private set; } = new List&lt;Type&gt;() 
         { 
             typeof(DiffieHellmanGroup14SHA1) 
         };
         ...
-        public static IEnumerable<string> GetNames(IReadOnlyList<Type> types) 
+        public static IEnumerable&lt;string&gt; GetNames(IReadOnlyList&lt;Type&gt; types) 
         { 
             foreach (Type type in types) 
             { 

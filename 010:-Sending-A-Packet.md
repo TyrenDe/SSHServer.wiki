@@ -167,13 +167,17 @@ The next order of business is adding the ByteWriter we'll use to convert a packe
 Okay, we are now ready to add a way to read and write packets.  We will add ToByteArray() method on packet that will be used to turn a packet into a byte[], later this will do all of the compression and encoding for us.  We will also add GetBytes() method to just build the payload. Finally, we'll add Load() and InternalGetBytes() abstract methods which must be implemented on all classes that inherit from Packet.
 
 <pre>
-        public byte[] ToByteArray(SSHClient client, ExchangeContext context)
+        public byte[] ToByteArray()
         {
-            this.PacketSequence = client.GetSentPacketNumber();
+            // TODO: Keep track of the received packet sequence (used for MAC)
 
-            byte[] payload = context.CompressionServerToClient.Compress(GetBytes());
+            byte[] payload = GetBytes();
 
-            uint blockSize = context.CipherServerToClient.BlockSize;
+            // TODO: Compress the payload if necessary
+
+            // TODO: Get the block size based on the ClientToServer cipher
+
+            uint blockSize = 8;
 
             byte paddingLength = (byte)(blockSize - (payload.Length + 5) % blockSize);
             if (paddingLength < 4)
@@ -194,14 +198,11 @@ Okay, we are now ready to add a way to read and write packets.  We will add ToBy
                 payload = writer.ToByteArray();
             }
 
-            byte[] encryptedPayload = context.CipherServerToClient.Encrypt(payload);
-            if (context.MACAlgorithmServerToClient != null)
-            {
-                byte[] mac = context.MACAlgorithmServerToClient.ComputeHash(this.PacketSequence, payload);
-                return encryptedPayload.Concat(mac).ToArray();
-            }
+            // TODO: Encrypt the payload if necessary
 
-            return encryptedPayload;
+            // TODO: Write MAC if necesssary
+
+            return payload;
         }
 
         public byte[] GetBytes()

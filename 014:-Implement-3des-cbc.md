@@ -187,7 +187,7 @@ Now, let's do like we did with the other algorithms and add it to the a Supporte
     public class Server
     {
         ...
-        public static IReadOnlyList<Type> SupportedCiphers { get; private set; } = new List<Type>()
+        public static IReadOnlyList&lt;Type&gt; SupportedCiphers { get; private set; } = new List&lt;Type&gt;()
         {
             typeof(TripleDESCBC)
         };

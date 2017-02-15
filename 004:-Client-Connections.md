@@ -41,7 +41,7 @@ And now, the Server needs to have a list of all connected clients that it can ma
     public class Server
     {
         ...
-        private List<Client> m_Clients = new List<Client>();
+        private List&lt;Client&gt; m_Clients = new List&lt;Client&gt;();
         ...
     }
 </pre>
@@ -53,7 +53,7 @@ Find the TODO comments for working with the clients and implement them:
             // Check for new connections
             while (m_Listener.Pending())
             {
-                Task<Socket> acceptTask = m_Listener.AcceptSocketAsync();
+                Task&lt;Socket&gt; acceptTask = m_Listener.AcceptSocketAsync();
                 acceptTask.Wait();
 
                 Socket socket = acceptTask.Result;

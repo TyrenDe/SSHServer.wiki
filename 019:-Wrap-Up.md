@@ -204,7 +204,7 @@ As described in the RFC [4.2.  Protocol Version Exchange](https://tools.ietf.org
                 throw new UnauthorizedAccessException("Invalid Protocol Version Exchange was received - No Data");
 
             string[] versionParts = pveParts[0].Split(new char[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
-            if (versionParts.Length < 3)
+            if (versionParts.Length &lt; 3)
                 throw new UnauthorizedAccessException($"Invalid Protocol Version Exchange was received - Not enough dashes - {pveParts[0]}");
 
             if (versionParts[1] != "2.0")

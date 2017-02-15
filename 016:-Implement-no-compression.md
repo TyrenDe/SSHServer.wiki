@@ -33,7 +33,7 @@ This interface just supports Compress() and Decompress().   Now create a NoCompr
 
 This is about as easy at they get! Now add the SupportedCompressions to the server:
 <pre>
-        public static IReadOnlyList<Type> SupportedCompressions { get; private set; } = new List<Type>()
+        public static IReadOnlyList&lt;Type&gt; SupportedCompressions { get; private set; } = new List&lt;Type&gt;()
         {
             typeof(NoCompression)
         };

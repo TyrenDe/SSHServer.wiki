@@ -180,7 +180,7 @@ Okay, we are now ready to add a way to read and write packets.  We will add ToBy
             uint blockSize = 8;
 
             byte paddingLength = (byte)(blockSize - (payload.Length + 5) % blockSize);
-            if (paddingLength < 4)
+            if (paddingLength &lt; 4)
                 paddingLength += (byte)blockSize;
 
             byte[] padding = new byte[paddingLength];
@@ -232,16 +232,16 @@ public class KexInit : Packet
         }
 
         public byte[] Cookie { get; set; } = new byte[16];
-        public List<string> KexAlgorithms { get; private set; } = new List<string>();
-        public List<string> ServerHostKeyAlgorithms { get; private set; } = new List<string>();
-        public List<string> EncryptionAlgorithmsClientToServer { get; private set; } = new List<string>();
-        public List<string> EncryptionAlgorithmsServerToClient { get; private set; } = new List<string>();
-        public List<string> MacAlgorithmsClientToServer { get; private set; } = new List<string>();
-        public List<string> MacAlgorithmsServerToClient { get; private set; } = new List<string>();
-        public List<string> CompressionAlgorithmsClientToServer { get; private set; } = new List<string>();
-        public List<string> CompressionAlgorithmsServerToClient { get; private set; } = new List<string>();
-        public List<string> LanguagesClientToServer { get; private set; } = new List<string>();
-        public List<string> LanguagesServerToClient { get; private set; } = new List<string>();
+        public List&lt;string&gt; KexAlgorithms { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; ServerHostKeyAlgorithms { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; EncryptionAlgorithmsClientToServer { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; EncryptionAlgorithmsServerToClient { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; MacAlgorithmsClientToServer { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; MacAlgorithmsServerToClient { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; CompressionAlgorithmsClientToServer { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; CompressionAlgorithmsServerToClient { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; LanguagesClientToServer { get; private set; } = new List&lt;string&gt;();
+        public List&lt;string&gt; LanguagesServerToClient { get; private set; } = new List&lt;string&gt;();
         public bool FirstKexPacketFollows { get; set; }
 
         public KexInit()
@@ -290,7 +290,7 @@ public class KexInit : Packet
 
 Wow, getting closer. Now we'll add a little C# Reflection magic to store a dictionary of packet types to map to the C# class:
 <pre>
-        private static Dictionary<PacketType, Type> s_PacketTypes = new Dictionary<PacketType, Type>();
+        private static Dictionary&lt;PacketType, Type&gt; s_PacketTypes = new Dictionary&lt;PacketType, Type&gt;();
 
         static Packet()
         {

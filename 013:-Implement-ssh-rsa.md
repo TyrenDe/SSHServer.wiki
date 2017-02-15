@@ -135,9 +135,9 @@ Now edit the Server to add a dictionary to store our name to key lookup and the 
     public class Server
     {
         ...
-        private static Dictionary<string, string> s_HostKeys = new Dictionary<string, string>();
+        private static Dictionary&lt;string, string&gt; s_HostKeys = new Dictionary&lt;string, string&gt;();
         ...
-        public static IReadOnlyList<Type> SupportedHostKeyAlgorithms { get; private set; } = new List<Type>()
+        public static IReadOnlyList&lt;Type&gt; SupportedHostKeyAlgorithms { get; private set; } = new List&lt;Type&gt;()
         {
             typeof(SSHRSA)
         };
@@ -161,7 +161,7 @@ Now edit the Server to add a dictionary to store our name to key lookup and the 
             }
         }
         ...
-        public static T GetType<T>(IReadOnlyList<Type> types, string selected) where T : class
+        public static T GetType&lt;T&gt;(IReadOnlyList&lt;Type&gt; types, string selected) where T : class
         {
             foreach (Type type in types)
             {

@@ -62,7 +62,7 @@ Excellent! Now the last piece is updating our Poll() method to read the client's
             if (dataAvailable)
             {
                 int read = m_Socket.Available;
-                if (read < 1)
+                if (read &lt; 1)
                 {
                     Disconnect();
                     return;
@@ -100,7 +100,7 @@ Excellent! Now the last piece is updating our Poll() method to read the client's
             NetworkStream stream = new NetworkStream(m_Socket, false);
             string result = null;
 
-            List<byte> data = new List<byte>();
+            List&lt;byte&gt; data = new List&lt;byte&gt;();
 
             bool foundCR = false;
             int value = stream.ReadByte();

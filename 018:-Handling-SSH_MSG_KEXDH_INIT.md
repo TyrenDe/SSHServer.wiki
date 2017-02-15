@@ -105,11 +105,11 @@ We use the pending exchange context to generate the necessary pieces of the KEX 
                 throw new InvalidOperationException("Server did not receive SSH_MSG_KEX_INIT as expected.");
             }
 
-            // 1. C generates a random number x (1 < x < q) and computes e = g ^ x mod p.  C sends e to S.
+            // 1. C generates a random number x (1 &lt x &lt q) and computes e = g ^ x mod p.  C sends e to S.
             // 2. S receives e.  It computes K = e^y mod p
             byte[] sharedSecret = m_PendingExchangeContext.KexAlgorithm.DecryptKeyExchange(packet.ClientValue);
 
-            // 2. S generates a random number y (0 < y < q) and computes f = g ^ y mod p.
+            // 2. S generates a random number y (0 &lt; y &lt; q) and computes f = g ^ y mod p.
             byte[] serverKeyExchange = m_PendingExchangeContext.KexAlgorithm.CreateKeyExchange();
 
             byte[] hostKey = m_PendingExchangeContext.HostKeyAlgorithm.CreateKeyAndCertificatesData();

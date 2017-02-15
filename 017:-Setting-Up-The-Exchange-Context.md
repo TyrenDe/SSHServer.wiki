@@ -56,7 +56,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.KexAlgorithms)
             {
-                IKexAlgorithm selectedAlgo = Server.GetType<IKexAlgorithm>(Server.SupportedKexAlgorithms, algo);
+                IKexAlgorithm selectedAlgo = Server.GetType&lt;IKexAlgorithm&gt;(Server.SupportedKexAlgorithms, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;
@@ -72,7 +72,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.ServerHostKeyAlgorithms)
             {
-                IHostKeyAlgorithm selectedAlgo = Server.GetType<IHostKeyAlgorithm>(Server.SupportedHostKeyAlgorithms, algo);
+                IHostKeyAlgorithm selectedAlgo = Server.GetType&lt;IHostKeyAlgorithm&gt;(Server.SupportedHostKeyAlgorithms, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;
@@ -88,7 +88,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.EncryptionAlgorithmsClientToServer)
             {
-                ICipher selectedCipher = Server.GetType<ICipher>(Server.SupportedCiphers, algo);
+                ICipher selectedCipher = Server.GetType&gt;ICipher&lt;(Server.SupportedCiphers, algo);
                 if (selectedCipher != null)
                 {
                     return selectedCipher;
@@ -104,7 +104,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.EncryptionAlgorithmsServerToClient)
             {
-                ICipher selectedCipher = Server.GetType<ICipher>(Server.SupportedCiphers, algo);
+                ICipher selectedCipher = Server.GetType&lt;ICipher&gt;(Server.SupportedCiphers, algo);
                 if (selectedCipher != null)
                 {
                     return selectedCipher;
@@ -120,7 +120,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.MacAlgorithmsClientToServer)
             {
-                IMACAlgorithm selectedAlgo = Server.GetType<IMACAlgorithm>(Server.SupportedMACAlgorithms, algo);
+                IMACAlgorithm selectedAlgo = Server.GetType&lt;IMACAlgorithm&gt;(Server.SupportedMACAlgorithms, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;
@@ -136,7 +136,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.MacAlgorithmsServerToClient)
             {
-                IMACAlgorithm selectedAlgo = Server.GetType<IMACAlgorithm>(Server.SupportedMACAlgorithms, algo);
+                IMACAlgorithm selectedAlgo = Server.GetType&lt;IMACAlgorithm&gt;(Server.SupportedMACAlgorithms, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;
@@ -152,7 +152,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.CompressionAlgorithmsClientToServer)
             {
-                ICompression selectedAlgo = Server.GetType<ICompression>(Server.SupportedCompressions, algo);
+                ICompression selectedAlgo = Server.GetType&lt;ICompression&gt;(Server.SupportedCompressions, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;
@@ -168,7 +168,7 @@ Now we can actually start processing the KexInit packet they sent us.  We need t
         {
             foreach (string algo in this.CompressionAlgorithmsServerToClient)
             {
-                ICompression selectedAlgo = Server.GetType<ICompression>(Server.SupportedCompressions, algo);
+                ICompression selectedAlgo = Server.GetType&lt;ICompression&gt;(Server.SupportedCompressions, algo);
                 if (selectedAlgo != null)
                 {
                     return selectedAlgo;

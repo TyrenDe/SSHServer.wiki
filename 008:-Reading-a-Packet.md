@@ -70,11 +70,11 @@ Also, we will want to add a helper class called ByteReader at the root of the pr
             return encoding.GetString(GetBytes(length));
         }
 
-        public List<string> GetNameList()
+        public List&lt;string&gt; GetNameList()
         {
-            List<string> data = new List<string>();
+            List&lt;string&gt; data = new List&lt;string&gt;();
 
-            return new List<string>(GetString().Split(ListSeparator, StringSplitOptions.RemoveEmptyEntries));
+            return new List&lt;string&gt;(GetString().Split(ListSeparator, StringSplitOptions.RemoveEmptyEntries));
         }
 
         public bool GetBoolean()
@@ -135,7 +135,7 @@ Then we can add a static method to the Packet class for reading a packet:
             uint blockSize = 8;
 
             // We must have at least 1 block to read
-            if (socket.Available < blockSize)
+            if (socket.Available &lt; blockSize)
                 return null;  // Packet not here
 
             byte[] firstBlock = new byte[blockSize];
@@ -154,7 +154,7 @@ Then we can add a static method to the Packet class for reading a packet:
                 //     The length of the packet in bytes, not including 'mac' or the
                 //     'packet_length' field itself.
                 packetLength = reader.GetUInt32();
-                if (packetLength > MaxPacketSize)
+                if (packetLength &gt; MaxPacketSize)
                     throw new Exception($"Client tried to send a packet bigger than MaxPacketSize ({MaxPacketSize} bytes): {packetLength} bytes");
 
                 // byte      padding_length

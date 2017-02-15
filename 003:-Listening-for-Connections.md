@@ -53,7 +53,7 @@ Great, now we have our configuration and logging setup and we need to add 3 Meth
             m_Logger.LogInformation("Starting up...");
 
             // Create a listener on the required port
-            int port = m_Configuration.GetValue<int>("port", DefaultPort);
+            int port = m_Configuration.GetValue&lt;int&gt;("port", DefaultPort);
             m_Listener = new TcpListener(IPAddress.Any, port);
             m_Listener.Start(ConnectionBacklog);
 

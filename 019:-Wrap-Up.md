@@ -2,7 +2,7 @@ Once again, I apologize for the size of the last post.  But it was the one that 
 
 In this section, we will try to wrap of a few last details and then I may write a few extra things later.
 
-####Unimplemented Packet####
+###Unimplemented Packet###
 First, let's add the Unimplemented packet in the Packets folder and make it inherit from Packet.  This messages is covered by [11.4.  Reserved Messages](https://tools.ietf.org/html/rfc4253#section-11.4).  It is a very simple packet that just has the packet sequence number that was rejected as a **uint32**.
 <pre>
     public class Unimplemented : Packet

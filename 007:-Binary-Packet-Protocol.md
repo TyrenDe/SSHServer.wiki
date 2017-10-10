@@ -28,4 +28,4 @@ When a client first connects, nothing is encrypted and both sides are sending ra
 
 So, I think we know what we need to be able to read a packet from the socket and prepare to process is.  One other small note is that he protocol recommends a [maximum packet size](https://tools.ietf.org/html/rfc4253#section-6.1) of 35,000 bytes.  We can use this to set our receive and send buffer size to reasonable sizes. I chose 2 times the max packet size.
 
-In the next section [Reading a Packet](https://github.com/TyrenDe/SSHServer/wiki/008%3A-Reading a Packet), we'll add the code necessary to read a packet from the client.
+In the next section [Reading a Packet](https://github.com/TyrenDe/SSHServer/wiki/008:-Reading-a-Packet), we'll add the code necessary to read a packet from the client.

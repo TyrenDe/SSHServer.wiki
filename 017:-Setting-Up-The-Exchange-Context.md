@@ -240,4 +240,4 @@ dbug: 127.0.0.1:1766[0]
       Selected CompressionServerToClient: none
 </pre>
 
-Clearly our new handler has been called and it has selected all the same algorithms that OpenSSH had! We are now ready to handle the next packet from the client!  First, the code at this point is tagged [Exchange_Context_And_KexInit](https://github.com/TyrenDe/SSHServer/releases/tag/Exchange_Context_And_KexInit).  In the next section, we'll [handle SSH_MSG_KEXDH_INIT](https://github.com/TyrenDe/SSHServer/wiki/018%3A-Handling SSH_MSG_KEXDH_INIT)
+Clearly our new handler has been called and it has selected all the same algorithms that OpenSSH had! We are now ready to handle the next packet from the client!  First, the code at this point is tagged [Exchange_Context_And_KexInit](https://github.com/TyrenDe/SSHServer/releases/tag/Exchange_Context_And_KexInit).  In the next section, we'll [handle SSH_MSG_KEXDH_INIT](https://github.com/TyrenDe/SSHServer/wiki/018:-Handling-SSH_MSG_KEXDH_INIT)

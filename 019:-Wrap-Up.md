@@ -98,7 +98,7 @@ debug3: receive packet: type 3
 debug1: Received SSH2_MSG_UNIMPLEMENTED for 3
 </pre>
 
-####Key Re-Exchange####
+### Key Re-Exchange
 The RFC explains that [key re-exchange](https://tools.ietf.org/html/rfc4253#section-9) should be considered after 1 hour of connectivity or 1 gigabyte of data transferred.  So we will want to track the total bytes sent and received and the date/time we need to re-exchange our keys. We need to add a few things to the Client code to facilitate this:
 <pre>
     public class Client
@@ -175,7 +175,7 @@ The RFC explains that [key re-exchange](https://tools.ietf.org/html/rfc4253#sect
 
 This is a lot of little changes, but basically, track the total bytes sent or received.  Track the time we should reconsider.  Then after every set of packets we process in Poll(), we should CondiderReExchange().  If we do decide to re-exchange, then create a new pending ExchangeContext and send our KEXINIT to the client.  When we get a NewKeys, we reset all tracked values.  This doesn't have any impact the the output of the server or OpenSSH, but it should work.
 
-####Validate Client Protocol Version Exchange####
+### Validate Client Protocol Version Exchange
 As described in the RFC [4.2.  Protocol Version Exchange](https://tools.ietf.org/html/rfc4253#section-4.2), we should ensure the client sent us a valid Protocol Version Exchange value.  A simple string parser should be good enough:
 <pre>
     public class Client

@@ -400,4 +400,4 @@ debug1: kex: algorithm: (no match)
 Unable to negotiate with 127.0.0.1 port 22: no matching key exchange method found. Their offer:
 </pre>
 
-So, it clearly received are empty lists and decided to disconnect as it has no way to securely communicate with us. WOW, so much progress! The complete code up until now is tagged with [Sending_A_Packet](https://github.com/TyrenDe/SSHServer/releases/tag/Sending_A_Packet).  Next, we'll have to talk about all of the pieces we need such as: KEX, Host Key, Ciphers, MACs, and Compression algorithms! When you are ready, process to [The Algorithms](https://github.com/TyrenDe/SSHServer/wiki/011%3A-The Algorithms)
+So, it clearly received are empty lists and decided to disconnect as it has no way to securely communicate with us. WOW, so much progress! The complete code up until now is tagged with [Sending_A_Packet](https://github.com/TyrenDe/SSHServer/releases/tag/Sending_A_Packet).  Next, we'll have to talk about all of the pieces we need such as: KEX, Host Key, Ciphers, MACs, and Compression algorithms! When you are ready, process to [The Algorithms](https://github.com/TyrenDe/SSHServer/wiki/011:-The-Algorithms)

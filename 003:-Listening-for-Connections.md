@@ -65,7 +65,7 @@ Great, now we have our configuration and logging setup and we need to add 3 Meth
             // Check for new connections
             while (m_Listener.Pending())
             {
-                Task<Socket> acceptTask = m_Listener.AcceptSocketAsync();
+                Task&lt;Socket&gt; acceptTask = m_Listener.AcceptSocketAsync();
                 acceptTask.Wait();
 
                 Socket socket = acceptTask.Result;
